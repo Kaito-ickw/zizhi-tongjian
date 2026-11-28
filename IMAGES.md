@@ -4480,3 +4480,15 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷149/j149_y01.json` + `docs/images/卷149/j149_y01_{kanshi,kinu,jun}.jpg` + `docs/卷149/j149_y01.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I685 と同じ扱い)。3枚とも水墨のぼかしより線描寄りの仕上がり。`kanshi` は襲撃そのもの(暴行・放火)は描かず焼け跡のみ、遠景に無地の幟が3本立つ(本文にない想像)。`kinu` は従行者が女官風に揃っており王公の姿は倒れた二人だけ、蔵は開けた中庭に面した想像の配置。`jun` の準は弦数・長さ(十三弦・一丈)を正確には再現しておらず箏に近い形、中弦下の分寸の目盛りは文字化を避けるため描かせていない。
 参照: `docs/卷149/j149_y01.md`
+
+## [x] I687 — 卷149 普通元年(j149_y02, 520 CE)挿絵3枚
+*   **結果**: カテゴリーB(水墨画調の挿絵)3枚を追加。①`kagi` 北宮の宣光殿に幽閉された胡太后と、閉ざされた門の外で鍵を握る劉騰、食事を捧げて待つ下僕 ②`ikada` 元略と司馬始賓が荻を縛った筏で夜の孟津を渡る ③`tobari` 柔然の大沢に帳を張って天神を祀る巫女の地万と、帳から現れる祖恵、見守る伏跋可汗。3枚とも1回目で採用(再生成なし)。
+*   **検証**: 3枚とも SOURCE がそれぞれ別セッション dir の唯一の PNG であること・out.png と md5 一致・3枚の md5 が互いに異なることを確認。全体図+四隅タイルを目視し、文字・落款・印章・額・旗なし(`kagi` の門は壁線に直接開く無地の両開き戸で門楼・額なし、殿の柱・壁は無地)。赤・朱なし。`image_sync.py` で 1600x900 JPEG(147KB / 164KB / 198KB)に圧縮配置。anchor 3件は `translation_full` にちょうど1回ずつ出現することを機械確認、`translation_full` は不変(書き戻し前に既存書式との完全一致を assert)。
+kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、`build_view.py` 再生成で `docs/卷149/j149_y02.md` の3リンクが実ファイルに解決することを確認。中間 PNG・検証用 JPEG は `/tmp/zzt_image_codex_j149_y02/` のみでリポジトリ内に残さず。
+*   **エンジン**: codex(`timeout 540 codex exec --skip-git-repo-check -C <dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message last_msg.txt - < instr.txt`、3場面を並行起動しフォアグラウンドで wait。instr.txt / style.txt は I685 のものを流用、場面プロンプトは `<slug>/scene.txt`)
+*   **モデル**: Codex built-in `image_gen`(gpt-image 系、ChatGPT サブスク枠。`OPENAI_API_KEY` 従量経路は不使用)
+*   **来歴(§3.6)**: AI生成画像。Codex built-in `image_gen` が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-11-28
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷149/j149_y02.json` + `docs/images/卷149/j149_y02_{kagi,ikada,tobari}.jpg` + `docs/卷149/j149_y02.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I686 と同じ扱い)。`kagi` の鍵は近代の西洋鍵に近い形で時代考証としては不正確、宣光殿は小さな一棟だけの簡素な想像図で、北宮の規模は表していない。`ikada` の筏は荻(あし)の束というより竹筏に近い太さで描かれ、筏と月に淡い黄土色。`tobari` の帳は草原の穹廬ではなく張り綱の天幕型、祖恵は幼児ではなく少年の背丈、沢・人物配置は想像。
+参照: `docs/卷149/j149_y02.md`

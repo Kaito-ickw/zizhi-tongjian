@@ -4504,3 +4504,14 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷149/j149_y03.json` + `docs/images/卷149/j149_y03_{mai,kaji,saikai}.jpg` + `docs/卷149/j149_y03.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I687 と同じ扱い)。`mai` は宴席を池畔の露台に置いた想像の配置で、舞う奚康生だけに淡い黄土色、官人の冠服は北魏の考証としては一般化された姿。`kaji` は「三千間」の規模は表さず殿一棟と連なる回廊で示し、井戸からの手桶リレーは本文にない想像。`saikai` は故城の位置・形とも想像で、遠景の兜形の山は胡注の金山を借りたもの(実際は千余里離れており同じ視界には入らない)。
 参照: `docs/卷149/j149_y03.md`
+
+## [x] I689 — 卷149 普通三年(j149_y04, 522 CE)挿絵3枚
+*   **結果**: カテゴリーB(水墨画調の挿絵)3枚を追加。①`kikoku` 仏経を納めた箱を駱駝と馬に積み、西域から峠を東へ下って帰る宋雲と恵生の一行 ②`reki` 『正光暦』制定のため、洛陽の台上で渾儀と表(ノーモン)を使い天を観測して諸家の暦を確かめる官人たち ③`fukuhei` 費穆の伏兵(山谷に隠した精鋭騎兵、平原に置いた弱い外営、遠くから近づく柔然の騎馬)。
+*   **検証**: 3枚とも SOURCE がそれぞれ別セッション dir の唯一の PNG であること・out.png と md5 一致・3枚の md5 が互いに異なることを確認。全体図+四隅クロップ+危険箇所の拡大(`reki` の卓上、`kikoku` の荷)を目視し、文字・落款・印章・額・旗なし(`reki` の卓上の巻物と算木・柱・壁は無地、`kikoku` の箱と包みは無地、`fukuhei` に旗なし・交戦なし)。512px 縮小での強赤画素 0。anchor 3件は `translation_full` 内にそれぞれちょうど1回出現することを機械確認(`kikoku` と `reki` は文の途中に画像が割り込まないよう、段落末の注の閉じに置いた)。`translation_full` は無編集。kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、`build_view.py` 再生成で `docs/卷149/j149_y04.md` の3リンクが実ファイルに解決することを確認。中間 PNG・検証用 JPEG は `/tmp/zzt_image_codex_j149_y04/` のみでリポジトリ内に残さず。
+*   **エンジン**: codex(`timeout 540 codex exec --skip-git-repo-check -C <dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message last_msg.txt - < instr.txt`、3場面を並行起動しフォアグラウンドで wait。instr.txt / style.txt は I688 のものを流用、場面プロンプトは `<slug>/scene.txt`。3枚とも初回生成で採用、再生成なし)
+*   **モデル**: Codex built-in `image_gen`(gpt-image 系、ChatGPT サブスク枠。`OPENAI_API_KEY` 従量経路は不使用)
+*   **来歴(§3.6)**: AI生成画像。Codex built-in `image_gen` が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-11-29
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷149/j149_y04.json` + `docs/images/卷149/j149_y04_{kikoku,reki,fukuhei}.jpg` + `docs/卷149/j149_y04.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I688 と同じ扱い)。`kikoku` は赤嶺を越えて魏領へ戻る場面を想定した想像図で、峠の地形・隊の規模・荷の姿はいずれも本文にない。僧2人は宋雲と恵生を表すが、宋雲は実際には僧ではなく官人なので、剃髪の姿は考証としては不正確。`reki` の観測台・渾儀・表は本文にない想像の道具立てで、官人の冠服も北魏の考証としては一般化された姿、年長の人物は崔光を想定。`fukuhei` は地形・陣の配置とも想像で、騎兵の甲冑は一般化された姿。
+参照: `docs/卷149/j149_y04.md`

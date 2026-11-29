@@ -4515,3 +4515,13 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷149/j149_y04.json` + `docs/images/卷149/j149_y04_{kikoku,reki,fukuhei}.jpg` + `docs/卷149/j149_y04.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I688 と同じ扱い)。`kikoku` は赤嶺を越えて魏領へ戻る場面を想定した想像図で、峠の地形・隊の規模・荷の姿はいずれも本文にない。僧2人は宋雲と恵生を表すが、宋雲は実際には僧ではなく官人なので、剃髪の姿は考証としては不正確。`reki` の観測台・渾儀・表は本文にない想像の道具立てで、官人の冠服も北魏の考証としては一般化された姿、年長の人物は崔光を想定。`fukuhei` は地形・陣の配置とも想像で、騎兵の甲冑は一般化された姿。
 参照: `docs/卷149/j149_y04.md`
+## [x] I690 — 卷149 普通四年(j149_y05, 523 CE)挿絵3枚
+*   **結果**: カテゴリーB(水墨画調の挿絵)3枚を追加。①`otori` 于謹の計略(草むらに散らして隠した騎兵、山上で大軍を指図するふりをする者、囮として走り出る紫と騧の二頭、遠くで向きを変える鉄勒の騎馬) ②`chinmin` 飢えた懐荒鎮の民が倉の前で食糧を求め、鎮将の于景が拒む場面(六鎮の乱の発端) ③`ryumon` 竜門山(伊闕)の崖に鑿たれる二つの大きな仏龕と着手したばかりの三つ目の龕、足場と石工。
+*   **検証**: 3枚とも SOURCE がそれぞれ別セッション dir の唯一の PNG であること・out.png と md5 一致・3枚の md5 が互いに異なることを確認。全体図+四隅クロップ+危険箇所の拡大(`ryumon` の龕内と崖面)を目視し、文字・落款・印章・額・旗なし(`ryumon` の崖面・龕壁に刻字や碑なし、`chinmin` の倉の扉・壁・袋は無地で門楼なし、`otori` に旗なし・交戦なし)。512px 縮小での強赤画素 0。anchor 3件は `translation_full` 内にそれぞれちょうど1回出現することを機械確認(いずれも文末に置いた)。`translation_full` は無編集。kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、`build_view.py` 再生成で `docs/卷149/j149_y05.md` の3リンクが実ファイルに解決することを確認。中間 PNG・検証用 JPEG は `/tmp/zzt_image_codex_j149_y05/` のみでリポジトリ内に残さず。
+*   **エンジン**: codex(`timeout 540 codex exec --skip-git-repo-check -C <dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message last_msg.txt - < instr.txt`、3場面を並行起動しフォアグラウンドで wait。instr.txt / style.txt は I689 のものを流用、場面プロンプトは `<slug>/scene.txt`。3枚とも初回生成で採用、再生成なし)
+*   **モデル**: Codex built-in `image_gen`(gpt-image 系、ChatGPT サブスク枠。`OPENAI_API_KEY` 従量経路は不使用)
+*   **来歴(§3.6)**: AI生成画像。Codex built-in `image_gen` が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-11-29
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷149/j149_y05.json` + `docs/images/卷149/j149_y05_{otori,chinmin,ryumon}.jpg` + `docs/卷149/j149_y05.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I689 と同じ扱い)。`otori` は地形・人数とも想像で、紫の馬は濃い墨色、騧は淡い黄土色で表した。`chinmin` の高床の倉・土塁・于景の冠服は本文にない想像の道具立てで、北魏の鎮の考証としては一般化された姿。`ryumon` は仏像の輪郭がかなり彫り進んだ姿で描かれており、龕の大きさ(高さ百尺)や工事の進み具合は本文に基づかない想像。
+参照: `docs/卷149/j149_y05.md`

@@ -4536,3 +4536,13 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷150/j150_y01.json` + `docs/images/卷150/j150_y01_{kaisaku,bokuchiku,touman}.jpg` + `docs/卷150/j150_y01.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I690 と同じ扱い)。`kaisaku` は鎮の建物・天幕・人数・月とも想像で、鎮の入口は門楼を描かず壁の切れ目とした。`bokuchiku` は地形・頭数とも想像(本文は「毛色ごとに群れを分け、谷や川いっぱい」のみ)。`touman` の城壁は薄い黄土色で表したが、統万城の実際の白い版築壁の考証とは一致しない一般化された姿。
 参照: `docs/卷150/j150_y01.md`
+
+## [x] I692 — 卷150 普通六年(j150_y02, 525 CE)に挿絵3枚を追加
+*   **結果**: 3枚(いずれもカテゴリーB・文字なし)を `illustrations[]` に登録。`kokusui`=黒水で崔延伯が殿となり整然と渡河、`haijou`=崔延伯の「排城」(鎖でつないだ盾の歩く城壁)の行軍、`yadatsu`=蕭綜が二人だけを連れて夜の彭城を歩いて抜け出す。3枚とも初回生成で採用(再生成なし)。全体図と四隅タイルを目視し、文字・落款・印章・額・旗なしを確認。anchor は各1回出現を機械確認、`translation_full` は不変。
+*   **engine**: codex(`/tmp/zzt_image_codex_j150_y02/<slug>/` で `codex exec --skip-git-repo-check -C <dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message last_msg.txt - < instr.txt`、3場面を並行起動しフォアグラウンドで wait。instr.txt / style.txt は I691 のものを流用、場面プロンプトは `<slug>/scene.txt`)
+*   **モデル**: Codex built-in `image_gen`(gpt-image 系、ChatGPT サブスク枠。`OPENAI_API_KEY` 従量経路は不使用)
+*   **来歴(§3.6)**: AI生成画像。Codex built-in `image_gen` が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-11-30
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷150/j150_y02.json` + `docs/images/卷150/j150_y02_{kokusui,haijou,yadatsu}.jpg` + `docs/卷150/j150_y02.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I691 と同じ扱い)。`kokusui` は地形・人数・服装とも想像で、後詰めの蕭宝寅を手前の丘に置いた。`haijou` の盾の形・大きさ・鎖の通し方は本文「大きな盾の内側に鎖と柱を通し、壮士に背負わせた」からの想像で、考証に基づく復元ではない(絵では盾を体の前後に立てて運ぶ姿に見える)。`yadatsu` の城壁・堀・魏の陣の天幕は想像で、城の出口は門楼を描かず壁の切れ目とした。
+参照: `docs/卷150/j150_y02.md`

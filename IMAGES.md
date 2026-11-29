@@ -4525,3 +4525,14 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷149/j149_y05.json` + `docs/images/卷149/j149_y05_{otori,chinmin,ryumon}.jpg` + `docs/卷149/j149_y05.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I689 と同じ扱い)。`otori` は地形・人数とも想像で、紫の馬は濃い墨色、騧は淡い黄土色で表した。`chinmin` の高床の倉・土塁・于景の冠服は本文にない想像の道具立てで、北魏の鎮の考証としては一般化された姿。`ryumon` は仏像の輪郭がかなり彫り進んだ姿で描かれており、龕の大きさ(高さ百尺)や工事の進み具合は本文に基づかない想像。
 参照: `docs/卷149/j149_y05.md`
+
+## [x] I691 — 卷150 普通五年(j150_y01, 524 CE)挿絵3枚
+*   **結果**: カテゴリーB(水墨画調の挿絵)3枚を追加。①`kaisaku` 囲まれた懐朔鎮から賀抜勝が十数騎で夜の包囲を突き破って出る場面(賊の天幕と焚き火の輪、振り返って名乗る先頭の騎馬、距離をおいて馬を止める追手) ②`bokuchiku` 秀容の爾朱氏の牧地(毛色ごとに群れを分けた馬・牛・駱駝・羊が谷を埋め、丘から眺める爾朱新興と子の栄) ③`touman` 食糧の尽きた統万城から源子雍が弱った者たちと空の荷車を率いて糧を求めに出て、源延伯と将佐が泣いて見送る場面。
+*   **検証**: 3枚とも SOURCE がそれぞれ別セッション dir の唯一の PNG であること・out.png と md5 一致を確認。全体図+四隅クロップを目視し、文字・落款・印章・額・旗なし(天幕・城壁・荷車・袋は無地、門楼なし、交戦なし)。512px 縮小での強赤画素 0。**`kaisaku` は初回生成の右下隅に淡い透かし状の記号(ロゴ様の印)が出たため不採用とし、場面プロンプトに「四隅、とくに右下隅は印・記号なし」を追記して1回再生成、右下隅4倍拡大で無印を確認して採用**。anchor 3件は `translation_full` 内にそれぞれちょうど1回出現することを機械確認(いずれも文末に置いた)。`translation_full` は無編集。kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、`build_view.py` 再生成で `docs/卷150/j150_y01.md` の3リンクが実ファイルに解決することを確認。中間 PNG・検証用 JPEG は `/tmp/zzt_image_codex_j150_y01/` のみでリポジトリ内に残さず。
+*   **エンジン**: codex(`timeout 540 codex exec --skip-git-repo-check -C <dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message last_msg.txt - < instr.txt`、3場面を並行起動しフォアグラウンドで wait。instr.txt / style.txt は I690 のものを流用、場面プロンプトは `<slug>/scene.txt`。`bokuchiku`・`touman` は初回生成で採用、`kaisaku` のみ再生成1回)
+*   **モデル**: Codex built-in `image_gen`(gpt-image 系、ChatGPT サブスク枠。`OPENAI_API_KEY` 従量経路は不使用)
+*   **来歴(§3.6)**: AI生成画像。Codex built-in `image_gen` が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-11-29
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷150/j150_y01.json` + `docs/images/卷150/j150_y01_{kaisaku,bokuchiku,touman}.jpg` + `docs/卷150/j150_y01.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I690 と同じ扱い)。`kaisaku` は鎮の建物・天幕・人数・月とも想像で、鎮の入口は門楼を描かず壁の切れ目とした。`bokuchiku` は地形・頭数とも想像(本文は「毛色ごとに群れを分け、谷や川いっぱい」のみ)。`touman` の城壁は薄い黄土色で表したが、統万城の実際の白い版築壁の考証とは一致しない一般化された姿。
+参照: `docs/卷150/j150_y01.md`

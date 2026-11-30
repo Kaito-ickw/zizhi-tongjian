@@ -4556,3 +4556,12 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷151/j151_y01.json` + `docs/images/卷151/j151_y01_{shisseki,hakuryou,juyou}.jpg` + `docs/卷151/j151_y01.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I692 と同じ扱い)。`shisseki` の亭・池・人物配置は想像で、堂内ではなく庭の亭とし柱は無地。`hakuryou` は地形・人数・服装とも想像(本文は「間道をたどって博陵の界に至り、葛栄の遊撃の騎兵に出くわし捕らえられた」のみ)。`juyou` の土手道・小舟・降る側の人数は想像で、城の出口は門楼を描かず壁の切れ目とした。水位は本文「ほとんど水没」より低めに描かれている。
 参照: `docs/卷151/j151_y01.md`
+## [x] I694 — 卷151 大通元年(j151_y02, 527 CE)に挿絵3枚を追加
+*   **結果**: 3枚(いずれもカテゴリーB・文字なし)を `illustrations[]` に登録。`taishoku`=房景伯の母・崔氏が不孝を訴えられた息子を堂の下に立たせ、その母と榻を向かい合わせて食事をする、`koshou`=渦陽で営塁も築かぬうちに魏軍に迫られ、冑を脱ぎ胡牀に腰かけて指図する韋放、`gunmon`=撤退を議する曹仲宗らの前に節を手にして軍門に立ちはだかる陳慶之。3枚とも初回生成で採用(再生成なし)。全体図と四隅タイルを目視し、文字・落款・印章・額・旗なしを確認。anchor は各1回出現を機械確認、`translation_full` は不変。
+*   **engine**: codex(`/tmp/zzt_image_codex_j151_y02/<slug>/` で `codex exec --skip-git-repo-check -C <dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message last_msg.txt - < instr.txt`、3場面を並行起動しフォアグラウンドで wait。instr.txt / style.txt は I693 のものを流用、場面プロンプトは `<slug>/scene.txt`)
+*   **モデル**: Codex built-in `image_gen`(gpt-image 系、ChatGPT サブスク枠。`OPENAI_API_KEY` 従量経路は不使用)
+*   **来歴(§3.6)**: AI生成画像。Codex built-in `image_gen` が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-11-30
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷151/j151_y02.json` + `docs/images/卷151/j151_y02_{taishoku,koshou,gunmon}.jpg` + `docs/卷151/j151_y02.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I693 と同じ扱い)。`taishoku` の堂・庭・榻の形は想像で、柱と壁は無地。本文では息子は「堂の下に侍る」が、絵では階段下の庭にうなだれて立つ姿。`koshou` は地形・兵の盾や槍とも想像で、本文の「二百余人」に対し絵の兵は二十数人、魏軍は接触前の遠景とした(戦闘そのものは描かない)。`gunmon` の柵・天幕・節の形(竹竿に毛房三つ)は一般化された想像で、軍門は門楼を描かず柵の切れ目とした。遠景の小さな砦は魏が築いた城を想定。anchor は文の途中に画像が割り込まないよう、`koshou` は胡注の末尾、`gunmon` は段落末に置いた。
+参照: `docs/卷151/j151_y02.md`

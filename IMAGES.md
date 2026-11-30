@@ -4546,3 +4546,13 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷150/j150_y02.json` + `docs/images/卷150/j150_y02_{kokusui,haijou,yadatsu}.jpg` + `docs/卷150/j150_y02.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I691 と同じ扱い)。`kokusui` は地形・人数・服装とも想像で、後詰めの蕭宝寅を手前の丘に置いた。`haijou` の盾の形・大きさ・鎖の通し方は本文「大きな盾の内側に鎖と柱を通し、壮士に背負わせた」からの想像で、考証に基づく復元ではない(絵では盾を体の前後に立てて運ぶ姿に見える)。`yadatsu` の城壁・堀・魏の陣の天幕は想像で、城の出口は門楼を描かず壁の切れ目とした。
 参照: `docs/卷150/j150_y02.md`
+
+## [x] I693 — 卷151 普通七年(j151_y01, 526 CE)に挿絵3枚を追加
+*   **結果**: 3枚(いずれもカテゴリーB・文字なし)を `illustrations[]` に登録。`shisseki`=西遊園で元順が胡太后の前の徐紇を指さして叱責、`hakuryou`=間道を逃げる広陽王・元深が博陵の境で葛栄の遊撃騎兵に囲まれる、`juyou`=堰の水に沈みかけた寿陽で李憲が降り陳慶之が入城。3枚とも初回生成で採用(再生成なし)。全体図と四隅タイルを目視し、文字・落款・印章・額・旗なしを確認。anchor は各1回出現を機械確認、`translation_full` は不変。
+*   **engine**: codex(`/tmp/zzt_image_codex_j151_y01/<slug>/` で `codex exec --skip-git-repo-check -C <dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message last_msg.txt - < instr.txt`、3場面を並行起動しフォアグラウンドで wait。instr.txt / style.txt は I692 のものを流用、場面プロンプトは `<slug>/scene.txt`)
+*   **モデル**: Codex built-in `image_gen`(gpt-image 系、ChatGPT サブスク枠。`OPENAI_API_KEY` 従量経路は不使用)
+*   **来歴(§3.6)**: AI生成画像。Codex built-in `image_gen` が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-11-30
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷151/j151_y01.json` + `docs/images/卷151/j151_y01_{shisseki,hakuryou,juyou}.jpg` + `docs/卷151/j151_y01.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I692 と同じ扱い)。`shisseki` の亭・池・人物配置は想像で、堂内ではなく庭の亭とし柱は無地。`hakuryou` は地形・人数・服装とも想像(本文は「間道をたどって博陵の界に至り、葛栄の遊撃の騎兵に出くわし捕らえられた」のみ)。`juyou` の土手道・小舟・降る側の人数は想像で、城の出口は門楼を描かず壁の切れ目とした。水位は本文「ほとんど水没」より低めに描かれている。
+参照: `docs/卷151/j151_y01.md`

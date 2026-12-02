@@ -4649,3 +4649,15 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷157/j157_y01.json` + `docs/images/卷157/j157_y01_{uran,zaimoku,konmei}.jpg` + `docs/卷157/j157_y01.md`
 *   **備考**: 卷139(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I701 と同じ扱い)。王羆が白梃を手に飛び出す場面(⑪)は戦闘、高洋が乱れた糸を刀で断つ場面(㊴)は刃物と子どもの組み合わせ、婁妃が叩頭しながら進む場面(⑧)は平伏表現で、いずれもフィルタ拒否の恐れがあるため見送った。`uran` の筏・幌車・羊・毛皮縁の騎馬の首長・黄土の崖は想像(本文は「三千戸を率いて西北の烏蘭津を渡り」のみ)。`zaimoku` の殿舎2棟・足場・牛車・丸太の筏・馬上の官人は想像(本文は人夫十万と材木の搬送のみ)。`konmei` は倉池のあたりの葦の水辺とし、漸台跡を思わせる土の高まり・従者・畳んだ網を載せた舟と漁師は想像(並んで馬を進める二人と張られない網は本文どおり)。anchor は `uran` と `zaimoku` が段落末の本文、`konmei` が段落末の胡注。
 参照: `docs/卷157/j157_y01.md`
+
+## [x] I703 — 卷157 大同二年(j157_y02、536年)に挿絵3枚を追加(codex image_gen)
+結果: カテゴリーB(水墨の場面挿絵)3枚を生成・登録。`bajo`=出発ぎわの高歓が馬上から指令を言いつけ、陳元康が指を折って数える(⑧)、`sanchu`=茅山の陶弘景のもとへ梁の武帝の使いが行き交う「山中宰相」(⑩)、`yamamichi`=賀抜勝らが舟を捨てて山道から長安をめざす(⑲)。3枚とも1回目の生成で採用(再生成なし)。全体と四隅の拡大を目視検証し、文字・落款・印章・額・朱色のいずれも無いことを確認。
+`pipeline/image_sync.py` で 1600x900 JPEG に圧縮(146〜190KB)。anchor 3件は `translation_full` 内にそれぞれちょうど1回出現することを機械確認(書き戻し前に既存書式との完全一致=indent 1・末尾改行なしも確認)。
+kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、`build_view.py` 再生成で `docs/卷157/j157_y02.md` の3リンクが実ファイルに解決することを確認。中間 PNG・検証用クロップは `/tmp/zzt_image_codex_j157_y02/` のみでリポジトリ内に残さず。
+*   **エンジン**: codex(`timeout 540 codex exec --skip-git-repo-check -C <slug dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message … - < instr.txt`、3スラッグを並行・フォアグラウンド実行。instr.txt / style.txt は I701 のものを流用、場面プロンプトは `<slug>/image_prompt.txt`。生成元は各セッション自身の `~/.codex/generated_images/<session id>/` 配下のみ)
+*   **モデル**: Codex built-in `image_gen`(OpenAI gpt-image 系、ChatGPT サブスク枠。`OPENAI_API_KEY` 従量経路は不使用)
+*   **来歴(§3.6)**: AI生成画像。Codex の built-in `image_gen` が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-12-02
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷157/j157_y02.json` + `docs/images/卷157/j157_y02_{bajo,sanchu,yamamichi}.jpg` + `docs/卷157/j157_y02.md`
+*   **備考**: 卷139(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I702 と同じ扱い)。高歓が矟を縛って梯子にし夏州へ夜襲する場面(②)と霊州の水攻め(③)は戦闘場面のため見送った。`bajo` の役所の中庭・土塀と二本柱の門・待機する騎馬の従者・枯れ木は想像(本文は馬上から九十余条を言いつけ、元康が指を折って数えたことのみ)。`sanchu` の茅葺きの亭・香炉・鶴・松と雲海は想像(鶴は胡注の三茅君の伝承にちなむ。香を焚いたのは本文では書簡を受け取る武帝の側)。`yamamichi` の雪・枯れ葦・痩せ馬は想像(本文は舟を捨てて山道を行き、従者が凍え飢えたことのみ)。anchor は3件とも段落末の本文。
+参照: `docs/卷157/j157_y02.md`

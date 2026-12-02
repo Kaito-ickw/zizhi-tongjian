@@ -4671,3 +4671,14 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **ライセンス**: CC BY-NC-SA 4.0
 *   **対象**: `data/kb/卷157/j157_y03.json` + `docs/images/卷157/j157_y03_{tenchi,rakuda,yanagi}.jpg` + `docs/卷157/j157_y03.md`
 *   **備考**: 卷139(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I703 と同じ扱い)。小関の奇襲・沙苑の合戦・杜弼を刃の列に通す場面は戦闘/武器場面のため見送った。`tenchi` の石は小さな無地の石として描かせ、「六王三川」の文字は caption 側で補った(画像内テキスト禁止のため)。松・雲海・馬を引く従者・幕舎は想像。`rakuda` は本文の「船が岸から遠かった」に対し駱駝の足首ほどの浅瀬で船がやや近い。月・松明・騎馬の従者(1人は甲冑姿、徒歩の2人は佩刀)は想像。`yanagi` の丘上の騎馬2人・葦原・遠山は想像(本文は一人一株ずつ柳を植えさせたことのみ)。
+
+## [x] I705 — 卷158 大同四年(j158_y01、538〜544年)に挿絵3枚を追加(codex image_gen)
+結果: カテゴリーB(水墨の場面挿絵)3枚を生成・登録。`tento`=黒塩池で柔然の后が幕の戸口を東向きのまま譲らない(538年⑦)、`hizamakura`=敗戦の夜の恒農で宇文泰が蔡祐の腿を枕に眠る(538年⑫)、`shio`=高歓が四州の海辺で塩を煮させる(541年⑯)。3枚とも1回目の生成で採用(再生成なし)。全体と四隅の拡大を目視検証し、文字・落款・印章・額・朱色のいずれも無いことを確認(512px 縮小での強赤画素 0)。
+`pipeline/image_sync.py` で 1600x900 JPEG に圧縮(136〜198KB)。anchor 3件は `translation_full` 内にそれぞれちょうど1回出現することを機械確認(書き戻し前に既存書式との完全一致=indent 1・末尾改行なしも確認)。
+kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、`build_view.py` 再生成で `docs/卷158/j158_y01.md` の3リンクが実ファイルに解決することを確認。中間 PNG・検証用クロップは `/tmp/zzt_image_codex_j158_y01/` のみでリポジトリ内に残さず。
+*   **エンジン**: codex(`timeout 540 codex exec --skip-git-repo-check -C <slug dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message … - < instr.txt`、3スラッグを並行・フォアグラウンド実行。instr.txt / style.txt は I703 のものを流用、場面プロンプトは `<slug>/image_prompt.txt`。生成元は各セッション自身の `~/.codex/generated_images/<session id>/` 配下のみ)
+*   **モデル**: Codex built-in `image_gen`(OpenAI gpt-image 系、ChatGPT サブスク枠。`OPENAI_API_KEY` 従量経路は不使用)
+*   **来歴(§3.6)**: AI生成画像。Codex の built-in `image_gen` が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-12-02
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷158/j158_y01.json` + `docs/images/卷158/j158_y01_{tento,hizamakura,shio}.jpg` + `docs/卷158/j158_y01.md`
+*   **備考**: このレコードは卷158 の7年ぶん(538〜544年)が1レコードにまとまっている(staging 側も year_records=1 で kb と一致。原典側に年見出しが無いための既知の形で、不整合ではないと判断して続行)。そのため caption に西暦を入れ、3枚のうち1枚は 541年の記事から選んだ。将来このレコードを年ごとに分割する場合は illustrations の振り分けが必要。卷139(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま、本年のファイルだけを個別に add した(I662〜I704 と同じ扱い)。河橋・邙山の合戦、高敖曹の最期、玉壁包囲は戦闘場面のため見送った。`tento` の魏の一行の傘蓋・槍状の無地の竿、牛車・駱駝・馬群の配置、后の高い冠は想像(本文は幕の戸口と席が東向きだったことのみ)。`hizamakura` の灯火・弓と矢筒・庭の馬と兵・三日月・城壁は想像。`shio` の竈と平釜・天秤桶・莚・茅葺きの小屋・牛車・小舟・見回りの役人は想像(本文は海辺で塩を煮させたことのみ)。

@@ -5116,3 +5116,13 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷176/j176_y01.json` + `docs/images/卷176/j176_y01_{kyo,hairei,sankaku}.jpg` + `docs/卷176/j176_y01.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I744 と同じ扱い)。
 参照: `docs/卷176/j176_y01.md`
+
+## [x] I746 — 卷176 至徳三年(j176_y02、585年)に挿絵3枚を追加(codex image_gen)
+*   **結果**: 3枚(いずれもカテゴリB・無文字)を登録。`gisou`(義倉に穀物を持ち寄る村人)/`hakudo`(沙鉢略が部落を率いて漠南・白道川へ移る)/`gokuchu`(獄中で使者に屈しない傅縡)。3枚とも初回生成を採用(再生成なし)。全体図・四隅タイルを目視し、文字・署名・印章・額なし、512px 縮小での強赤画素 0。anchor は3件とも `translation_full` 内にちょうど1回出現、`translation_full` は無変更、kb 差分は +24/−1 行(illustrations 分のみ)。圧縮後 1600x900・136〜217KB。中間 PNG は `/tmp/zzt_image_codex_j176_y02/` のみでリポジトリ内に残さず。
+*   **エンジン**: codex(`timeout 540 codex exec --skip-git-repo-check -C <dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message last_msg.txt - < instr.txt`、3本並行・フォアグラウンド。built-in `image_gen` を各1回、`~/.codex/generated_images/<session>/` の PNG を out.png へコピー。プロンプトは場面別 scene+共通 style(水墨・俯瞰・中程度の描き込み・朱なし・無文字の厳格指定)。`OPENAI_API_KEY` 経路は不使用)
+*   **モデル**: OpenAI Codex built-in `image_gen`(codex-cli 0.160.0、ChatGPT サブスク内)
+*   **来歴(§3.6)**: AI生成画像。Codex built-in image_gen が生成、Claude が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-12-09
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷176/j176_y02.json` + `docs/images/卷176/j176_y02_{gisou,hakudo,gokuchu}.jpg` + `docs/卷176/j176_y02.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I745 と同じ扱い)。
+参照: `docs/卷176/j176_y02.md`

@@ -5187,3 +5187,13 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷177/j177_y03.json` + `docs/images/卷177/j177_y03_{mitsugi,niwa}.jpg` + `docs/卷177/j177_y03.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I751 と同じ扱い)。
 参照: `docs/卷177/j177_y03.md`
+
+## [x] I753 — 卷178 開皇十二年(j178_y01)に挿絵3枚を追加(agy/nano-banana)
+*   **結果**: カテゴリーB(場面)3枚。`kyoudai`(郎茂が不仲の張元預兄弟を諭し、兄弟が頭を下げる)/ `kura`(府庫が絹布で溢れ廊下に積み上げる)/ `kinden`(京輔・三河の狭郷で縄を張って田を測る均田)。3枚とも1回目の生成で採用。全体と四隅拡大を目視検証し、文字・落款・印章・額・短冊なし。anchor は各々 `translation_full` 内に1回だけ出現することを機械確認。`translation_full` は無編集、kb 差分は illustrations 分の追加のみ(+24/-1)。圧縮後 1344x756・154〜201KB。中間 PNG は `/tmp/zzt_image_agy_j178_y01/` のみでリポジトリ内に残さず。
+*   **エンジン**: agy 1.5.27(`timeout 280 agy -p "<指示+英語プロンプト>" --dangerously-skip-permissions`、3本並行・フォアグラウンド。事前定義 `image-generator` サブエージェントを invoke_subagent で同期1回呼び出し、nano-banana で生成。プロンプトは場面別 scene+共通 style(水墨・俯瞰・中程度の描き込み・朱なし・無文字の厳格指定・門楼なし・柱と壁は無地))。3本とも exit 0、約1.5分、429 なし。
+*   **モデル**: Google Gemini 画像モデル(Nano Banana 系 / `gemini-3.1-flash-image`)
+*   **来歴(§3.6)**: AI生成画像。agy(Antigravity CLI)/nano-banana が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-12-10
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷178/j178_y01.json` + `docs/images/卷178/j178_y01_{kyoudai,kura,kinden}.jpg` + `docs/卷178/j178_y01.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I752 と同じ扱い)。
+参照: `docs/卷178/j178_y01.md`

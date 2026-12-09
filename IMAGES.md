@@ -5137,3 +5137,13 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷176/j176_y03.json` + `docs/images/卷176/j176_y03_{chikujo,taiketsu,shaden}.jpg` + `docs/卷176/j176_y03.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I746 と同じ扱い)。
 参照: `docs/卷176/j176_y03.md`
+
+## [x] I748 — 卷176 禎明元年(j176_y04, 587年) 挿絵3枚(codex image_gen)
+*   **結果**: カテゴリーB(場面)3枚を追加。(1) `boumei` 後梁の蕭巌らが江陵の官民十万口を率いて陳へ亡命する場面、(2) `muchi` 隋主が馬上で鞭を挙げて南を指し李徳林に陳平定後の褒賞を約束する場面、(3) `goga` 楊素が永安で造らせた五層楼・拍竿六本の大艦「五牙」。3枚とも初回生成で採用(再生成なし)。全体図+四隅タイルを目視し、文字・落款・印章・額なし、512px 縮小での強赤画素 0 を確認。船の細部・人物の服装・江陵の城壁や渡し場の様子は想像(キャプションに「想像図」と明記)。圧縮後 1600x900・145〜249KB。中間 PNG は `/tmp/zzt_image_codex_j176_y04/` のみでリポジトリ内に残さず。
+*   **エンジン**: codex(`timeout 540 codex exec --skip-git-repo-check -C <dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message last_msg.txt - < instr.txt`、3本並行・フォアグラウンド。built-in `image_gen` を各1回、`~/.codex/generated_images/<自セッションid>/` の PNG を out.png へ cp。プロンプトは場面別 scene+共通 style(水墨・俯瞰・中程度の描き込み・朱なし・無文字の厳格指定)。`OPENAI_API_KEY` 経路は不使用)。3本とも exit 0、約3分、429 なし。
+*   **モデル**: OpenAI Codex CLI built-in `image_gen`(gpt-image 系)
+*   **来歴(§3.6)**: AI生成画像。Codex built-in image_gen が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-12-09
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷176/j176_y04.json` + `docs/images/卷176/j176_y04_{boumei,muchi,goga}.jpg` + `docs/卷176/j176_y04.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I747 と同じ扱い)。
+参照: `docs/卷176/j176_y04.md`

@@ -5147,3 +5147,13 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷176/j176_y04.json` + `docs/images/卷176/j176_y04_{boumei,muchi,goga}.jpg` + `docs/卷176/j176_y04.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I747 と同じ扱い)。
 参照: `docs/卷176/j176_y04.md`
+
+## [x] I749 — 卷176 禎明二年(j176_y05)に挿絵3枚を追加(agy/nano-banana)
+*   **結果**: 2026-12-09 14:02 JST、3枚を生成・登録。(1) `seishi`(B)= 陳討伐の出陣にあたり定城で軍を並べて誓いを述べる隋の文帝(anchor「軍を並べて将兵に誓いを述べた。」)/(2) `kojin`(B)= 三峡を下る隋の水軍と大船に座す楊素、岸から望み見る人々(anchor「「清河公はまさしく江の神だ」と言った。」)/(3) `enkyoku`(B)= 隋軍が迫るなか女楽と酒をやめない陳の後主と孔範、対岸に遠い篝火(anchor「〔注:伎とは女楽である〕。」)。anchor はいずれも `translation_full` 内に1回だけ出現することを機械確認、`translation_full` は無編集。全体図+四分割2倍クロップの目視で文字・落款・印・額なし(旗・帆・提灯は無地)、再生成なし。圧縮後 1344x756・145〜179KB。中間 PNG は `/tmp/zzt_image_agy_j176_y05/` のみでリポジトリ内に残さず。
+*   **エンジン**: agy 1.5.26(`timeout 280 agy -p "…image-generator サブエージェントを invoke_subagent で同期的に1回だけ呼び、nano-banana で生成し /tmp/zzt_image_agy_j176_y05/<slug>.png に保存…" --dangerously-skip-permissions`、3本並行・フォアグラウンド(`&` + `wait`)。プロンプトは場面別 scene+共通 style(水墨・俯瞰・中程度の描き込み・朱なし・無文字の厳格指定))。3本とも exit 0、約90秒、429/503/404 なし。
+*   **モデル**: Gemini nano-banana(`gemini-3.1-flash-image`、agy image-generator サブエージェント経由)
+*   **来歴(§3.6)**: AI生成画像。Gemini nano-banana が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-12-09
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷176/j176_y05.json` + `docs/images/卷176/j176_y05_{seishi,kojin,enkyoku}.jpg` + `docs/卷176/j176_y05.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I748 と同じ扱い)。
+参照: `docs/卷176/j176_y05.md`

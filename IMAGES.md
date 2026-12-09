@@ -5167,3 +5167,13 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷177/j177_y01.json` + `docs/images/卷177/j177_y01_{toko,ido,tessa}.jpg` + `docs/卷177/j177_y01.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I749 と同じ扱い)。
 参照: `docs/卷177/j177_y01.md`
+
+## [x] I751 — 卷177 開皇十年(j177_y02)に挿絵3枚を追加(agy/nano-banana)
+*   **結果**: 2026-12-09 20:02 JST、3枚を生成・登録。(1) `kashu`(B)= 浙江を小舟で渡った来護児の奇兵が高智慧の陣営に火を放ち、対岸で陣を整えて待つ楊素の本隊(anchor「煙と炎が天に漲った。」)/(2) `chikutou`(B)= 消息の絶えた史万歳が流した竹筒の手紙を水汲みの兵が谷川で拾う場面(anchor「水汲みの者がこれを拾って素に伝えた。」)/(3) `senfujin`(B)= 甲を着け鎧馬に乗り、傘を差しかけさせて裴矩とともに嶺南を巡る洗夫人と出迎える首領たち(anchor「裴矩に付き従って二十余州を巡撫した。」)。anchor はいずれも `translation_full` 内に1回だけ出現することを機械確認、`translation_full` は無編集。全体図+危険箇所の四分割2倍クロップの目視で文字・落款・印・額なし(旗・帆・傘・幕舎は無地)、再生成なし。`kashu` は「夜」指定に対し昼寄りの明るさ、小旗に淡い赤茶が差したが無地のため採用。船・陣営・装束の細部は想像(キャプションに「想像図」と明記)。圧縮後 1344x756・140〜180KB。中間 PNG は `/tmp/zzt_image_agy_j177_y02/` のみでリポジトリ内に残さず。
+*   **エンジン**: agy 1.5.27(`timeout 280 agy -p "…image-generator サブエージェントを invoke_subagent で同期的に1回だけ呼び、nano-banana で生成し /tmp/zzt_image_agy_j177_y02/<slug>.png に保存…" --dangerously-skip-permissions`、3本並行・フォアグラウンド(`&` + `wait`)。プロンプトは場面別 scene+共通 style(水墨・俯瞰・中程度の描き込み・朱なし・無文字の厳格指定))。3本とも exit 0、約90秒、429/503/404 なし。
+*   **モデル**: Gemini nano-banana(`gemini-3.1-flash-image`、agy image-generator サブエージェント経由)
+*   **来歴(§3.6)**: AI生成画像。Gemini nano-banana が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-12-09
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷177/j177_y02.json` + `docs/images/卷177/j177_y02_{kashu,chikutou,senfujin}.jpg` + `docs/卷177/j177_y02.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I750 と同じ扱い)。
+参照: `docs/卷177/j177_y02.md`

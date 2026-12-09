@@ -5157,3 +5157,13 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷176/j176_y05.json` + `docs/images/卷176/j176_y05_{seishi,kojin,enkyoku}.jpg` + `docs/卷176/j176_y05.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I748 と同じ扱い)。
 参照: `docs/卷176/j176_y05.md`
+
+## [x] I750 — 卷177 開皇九年(j177_y01, 589年) 挿絵3枚(codex image_gen)
+*   **結果**: 2026-12-09 17:02 JST、カテゴリーB(場面)3枚を追加。(1) `toko` 濃霧の元日に賀若弼の軍が広陵から長江を渡る場面、手前の水路にぼろ船(anchor「この日、賀若弼が広陵から兵を率いて長江を渡った。」)、(2) `ido` 景陽殿の井戸に隠れた陳の後主を隋兵が縄で引き上げる場面(anchor「縄を垂らして引き上げると、あまりに重いので驚いた。」)、(3) `tessa` 呂忠粛が長江の峡谷に渡した三条の鉄鎖が楊素の艦隊を遮る場面(anchor「流れを横切って隋の船を遮った。」。胡注が巫峡でなく西陵峡の可能性を指摘するため、キャプションは「長江の峡谷」とした)。anchor はいずれも `translation_full` 内に1回だけ出現することを機械確認、`translation_full` は無編集。3枚とも初回生成で採用(再生成なし)。全体図+四隅の等倍タイルを目視し、文字・落款・印章・額なし(帆・柱・壁は無地)、512px 縮小での強赤画素 0 を確認。船・甲冑・殿舎・柵の細部は想像(キャプションに「想像図」と明記)。圧縮後 1600x900・133〜182KB。中間 PNG は `/tmp/zzt_image_codex_j177_y01/` のみでリポジトリ内に残さず。
+*   **エンジン**: codex-cli 0.160.0(`timeout 540 codex exec --skip-git-repo-check -C <dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message last_msg.txt - < instr.txt`、3本並行・フォアグラウンド。built-in `image_gen` を各1回、`~/.codex/generated_images/<自セッションid>/` の PNG(各1枚、md5 一致確認)を out.png へ cp。プロンプトは場面別 scene+共通 style(水墨・俯瞰・中程度の描き込み・朱なし・無文字の厳格指定)。`OPENAI_API_KEY` 経路は不使用)。3本とも exit 0、約1.5分、429 なし。
+*   **モデル**: OpenAI Codex CLI built-in `image_gen`(gpt-image 系)
+*   **来歴(§3.6)**: AI生成画像。Codex built-in image_gen が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-12-09
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷177/j177_y01.json` + `docs/images/卷177/j177_y01_{toko,ido,tessa}.jpg` + `docs/卷177/j177_y01.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I749 と同じ扱い)。
+参照: `docs/卷177/j177_y01.md`

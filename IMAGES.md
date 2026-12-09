@@ -5177,3 +5177,13 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷177/j177_y02.json` + `docs/images/卷177/j177_y02_{kashu,chikutou,senfujin}.jpg` + `docs/卷177/j177_y02.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I750 と同じ扱い)。
 参照: `docs/卷177/j177_y02.md`
+
+## [x] I752 — 卷177 開皇十一年(j177_y03, 591年) 挿絵2枚(codex image_gen)
+*   **結果**: 本文1240字と短い年のため2枚に絞って `illustrations[]` に登録。(1) `mitsugi`(B)= 表を奉り馬・毛皮を献じる吐谷渾の使者・無素と、娘を後宮に入れる申し出を退ける隋の文帝(anchor「娘を後宮に入れたいと請うた。」)/(2) `niwa`(B)= 訴えの絶えた平郷県の役所、獄の前に草が茂り庁の庭に小鳥が遊ぶ劉曠の治政(anchor「庁の庭には鳥網を張れるほどだった。」)。anchor はいずれも `translation_full` 内に1回だけ出現することを機械確認、`translation_full` は無編集、kb 書式(indent=1・末尾改行なし)維持(numstat +17/-1)。全体図+四隅2倍クロップ+獄の戸口クロップの目視で文字・落款・印・額なし(柱・壁・巻物は無地)、512px 縮小での強赤画素 0、再生成なし。貢ぎ物の内訳(馬・犛牛・毛皮)や装束・建物の細部は想像(キャプションに「想像図」と明記)。圧縮後 1600x900・120〜222KB。中間 PNG は `/tmp/zzt_image_codex_j177_y03/` のみでリポジトリ内に残さず。
+*   **エンジン**: codex-cli 0.160.0(`timeout 540 codex exec --skip-git-repo-check -C <dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message last_msg.txt - < instr.txt`、2本並行・フォアグラウンド。built-in `image_gen` を各1回、`~/.codex/generated_images/<自セッションid>/` の PNG(各1枚、md5 一致確認)を out.png へ cp。プロンプトは場面別 scene+共通 style(水墨・俯瞰・中程度の描き込み・朱なし・無文字の厳格指定)。`OPENAI_API_KEY` 経路は不使用)。2本とも exit 0、約2分、429 なし。
+*   **モデル**: OpenAI Codex CLI built-in `image_gen`(gpt-image 系)
+*   **来歴(§3.6)**: AI生成画像。Codex built-in image_gen が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-12-09
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷177/j177_y03.json` + `docs/images/卷177/j177_y03_{mitsugi,niwa}.jpg` + `docs/卷177/j177_y03.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I751 と同じ扱い)。
+参照: `docs/卷177/j177_y03.md`

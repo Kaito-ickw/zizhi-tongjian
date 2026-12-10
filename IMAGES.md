@@ -5197,3 +5197,13 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷178/j178_y01.json` + `docs/images/卷178/j178_y01_{kyoudai,kura,kinden}.jpg` + `docs/卷178/j178_y01.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I752 と同じ扱い)。
 参照: `docs/卷178/j178_y01.md`
+
+## [x] I754 — 卷178 開皇十三年(j178_y02, 593年) 挿絵3枚(codex image_gen)
+*   **結果**: 本文2668字の年に3枚を `illustrations[]` に登録。(1) `kyuden`(B)= 山を削り谷を埋めて進む仁寿宮の造営と土・石材を運ぶ丁夫(anchor「高い台と重なりあう榭が、うねうねと連なった。」)/(2) `hinagata`(B)= 明堂の木の雛型を文帝に献じる宇文愷と議論の分かれる儒者たち(anchor「宇文愷が明堂の木の雛型を献じ、」)/(3) `yashu`(B)= 突厥の宿営で夜に楊欽を捕らえて連れ出す長孫晟の一行(anchor「夜、不意を襲って捕らえ、都藍に見せた。」)。anchor はいずれも `translation_full` 内に1回だけ出現することを機械確認、`translation_full` は無編集、kb 書式(indent=1・末尾改行なし)維持(numstat +24/-1)。全体図+四隅タイルの目視で文字・落款・額・朱なしを確認(3枚とも初回生成で採用、再生成なし)。圧縮後 1600x900・146〜243KB。`build_view.py` 再生成後、`docs/卷178/j178_y02.md` の画像リンク3件が実ファイルに解決。中間 PNG は `/tmp/zzt_image_codex_j178_y02/` のみでリポジトリ内に残さず。
+*   **エンジン**: codex-cli 0.160.0(`timeout 540 codex exec --skip-git-repo-check -C <dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message last_msg.txt - < instr.txt`、3本並行・フォアグラウンド。built-in `image_gen` を各1回、`~/.codex/generated_images/<自セッションid>/` の PNG(各1枚、md5 一致確認)を out.png へ cp。プロンプトは場面別 scene+共通 style(水墨・俯瞰・中程度の描き込み・朱なし・無文字の厳格指定・柱と壁は無地)。`OPENAI_API_KEY` 経路は不使用)。3本とも exit 0、約2分、429 なし。
+*   **モデル**: OpenAI Codex CLI built-in `image_gen`(gpt-image 系)
+*   **来歴(§3.6)**: AI生成画像。Codex built-in image_gen が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-12-10
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷178/j178_y02.json` + `docs/images/卷178/j178_y02_{kyuden,hinagata,yashu}.jpg` + `docs/卷178/j178_y02.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I753 と同じ扱い)。
+参照: `docs/卷178/j178_y02.md`

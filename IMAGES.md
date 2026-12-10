@@ -5217,3 +5217,13 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷178/j178_y03.json` + `docs/images/卷178/j178_y03_{funsho,hitsugi,shushoku}.jpg` + `docs/卷178/j178_y03.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I754 と同じ扱い)。
 参照: `docs/卷178/j178_y03.md`
+
+## [x] I756 — 卷178 開皇十五年(j178_y04, 595年) 挿絵3枚(codex image_gen)
+*   **結果**: 本文2333字の年に3枚を `illustrations[]` に登録。(1) `taizan`(B)= 文帝が泰山に壇を築き、柴を焚いて天を祀り旱魃の罪を謝する(anchor「その年の旱魃について罪科を謝した。」)/(2) `rikyu`(B)= 完成した仁寿宮の壮麗さを見た文帝が楊素に怒る(anchor「わしのために天下の怨みを結ばせた」。」)/(3) `teichu`(B)= 黄河の激流に立つ底柱を人夫が鑿ち削る(anchor「三門ともいう」とある〕。」)。anchor はいずれも `translation_full` 内に1回だけ出現することを機械確認、`translation_full` は無編集、kb 書式(indent=1・末尾改行なし)維持(numstat +24/-1)。全体図+四隅タイルの目視で文字・落款・額・旗・朱なしを確認(3枚とも初回生成で採用、再生成なし。512px 縮小での強赤画素 0)。圧縮後 1600x900・179〜290KB。`build_view.py` 再生成後、`docs/卷178/j178_y04.md` の画像リンク3件が実ファイルに解決。中間 PNG は `/tmp/zzt_image_codex_j178_y04/` のみでリポジトリ内に残していない。
+*   **エンジン**: codex-cli(`timeout 540 codex exec --skip-git-repo-check -C <dir> -s workspace-write -c approval_policy=never -c sandbox_workspace_write.network_access=true --output-last-message last_msg.txt - < instr.txt`、3本並行・フォアグラウンド。built-in `image_gen` を各1回、`~/.codex/generated_images/<自セッションid>/` の PNG(各1枚、md5 一致確認)を out.png へ cp。プロンプトは場面別 scene+共通 style(水墨・俯瞰・中程度の描き込み・朱なし・無文字の厳格指定・門楼なし・柱と壁は無地)。`OPENAI_API_KEY` 経路は不使用)。3本とも exit 0、約2分、429 なし。
+*   **モデル**: OpenAI Codex CLI built-in `image_gen`(gpt-image 系)
+*   **来歴(§3.6)**: AI生成画像。Codex built-in image_gen が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-12-11
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷178/j178_y04.json` + `docs/images/卷178/j178_y04_{taizan,rikyu,teichu}.jpg` + `docs/卷178/j178_y04.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I755 と同じ扱い)。検証用の画像縮小は ffmpeg を使用(この環境に PIL / ImageMagick は無い)。
+参照: `docs/卷178/j178_y04.md`

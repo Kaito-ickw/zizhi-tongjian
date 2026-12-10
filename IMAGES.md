@@ -5207,3 +5207,13 @@ kb record は末尾に `illustrations` を追加(`git diff --numstat` +24/-1)、
 *   **対象**: `data/kb/卷178/j178_y02.json` + `docs/images/卷178/j178_y02_{kyuden,hinagata,yashu}.jpg` + `docs/卷178/j178_y02.md`
 *   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I753 と同じ扱い)。
 参照: `docs/卷178/j178_y02.md`
+
+## [x] I755 — 卷178 開皇十四年(j178_y03, 594年)に挿絵3枚を追加(agy/nano-banana)
+*   **結果**: カテゴリーB(場面)3枚。`funsho`(餓死を前にした万宝常が自著の楽書を焼く)/ `hitsugi`(劉孝孫が自著を抱え、弟子に棺を担がせて宮門前で慟哭)/ `shushoku`(関中の大旱魃で文帝が民を率いて洛陽へ就食し、老幼に道を譲る)。3枚とも最初に得られた生成を採用(画像の作り直しなし)。全体と四隅拡大(コントラスト強調)を目視検証し、文字・落款・印章・額・短冊なし(`funsho` の赤は火鉢の熾火のみ)。anchor は各々 `translation_full` 内に1回だけ出現することを機械確認。`translation_full` は無編集、kb 差分は illustrations 分の追加のみ(+24/-1)。圧縮後 1344x756・110〜190KB。`build_view.py` 再生成後、`docs/卷178/j178_y03.md` の画像リンク3件が実ファイルに解決。中間 PNG は `/tmp/zzt_image_agy_j178_y03/` のみでリポジトリ内に残さず。
+*   **エンジン**: agy 1.5.28(`timeout 280 agy -p "<指示+英語プロンプト>" --dangerously-skip-permissions`、フォアグラウンド。事前定義 `image-generator` サブエージェントを invoke_subagent で同期1回呼び出し、nano-banana で生成。プロンプトは場面別 scene+共通 style(水墨・俯瞰・中程度の描き込み・朱なし・無文字の厳格指定・門楼なし・柱と壁は無地))。空振りが多かった回: probe の `funsho` 1回目が「サブエージェント待ち」のまま 280s で timeout(exit 124)→ 3本並行の再実行で `funsho`/`hitsugi` は約1分で成功。`shushoku` は timeout → 503(No capacity available for model gemini-nano-banana-3)→ timeout → 4回目に約1.5分で成功。429 なし。
+*   **モデル**: Google Gemini 画像モデル(Nano Banana 系 / ログ表記 `gemini-nano-banana-3`)
+*   **来歴(§3.6)**: AI生成画像。agy(Antigravity CLI)/nano-banana が生成、Claude(Fable 5.2)が場面選定・プロンプト作成・検証・登録をオーケストレート、生成日 2026-12-11
+*   **ライセンス**: CC BY-NC-SA 4.0
+*   **対象**: `data/kb/卷178/j178_y03.json` + `docs/images/卷178/j178_y03_{funsho,hitsugi,shushoku}.jpg` + `docs/卷178/j178_y03.md`
+*   **備考**: 卷139 建武元年(j139_y01)の未コミット残骸は今回も作業ツリーに残したまま。未検証の他年を混ぜないため `git add -A` ではなく本年のファイルだけを個別に add した(I662〜I754 と同じ扱い)。
+参照: `docs/卷178/j178_y03.md`
